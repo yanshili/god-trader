@@ -1,0 +1,63 @@
+{
+  "mode": "paper",
+  "exchanges": ["binance", "okx"],
+  "symbols": ["BTC/USDT", "ETH/USDT", "SOL/USDT"],
+  "timeframes": ["1m", "5m", "15m"],
+  "lookback_days": 90,
+  "feature_set": "default",
+  "label": {
+    "horizon_bars": 3,
+    "classification_threshold": 0.001
+  },
+  "models": {
+    "enabled_models": ["logistic_regression", "random_forest", "xgboost"],
+    "probability_up_threshold": 0.55,
+    "probability_down_threshold": 0.45
+  },
+  "backtest": {
+    "initial_equity": 100000.0,
+    "commission_bps": 5.0,
+    "slippage_bps": 3.0,
+    "volatility_slippage_multiplier": 0.1,
+    "delay_bars": 1,
+    "min_trade_unit": 0.0001
+  },
+  "risk": {
+    "max_position_weight": 0.01,
+    "max_total_leverage": 1.0,
+    "stop_loss_pct": 0.003,
+    "max_daily_drawdown_pct": 0.02
+  },
+  "evolution": {
+    "promotion_buffer": 0.10,
+    "minimum_sharpe": 1.0,
+    "maximum_drawdown": 0.12,
+    "minimum_trades": 50,
+    "minimum_profit_factor": 1.1
+  },
+  "schedule": {
+    "data_poll_minutes": 1,
+    "retrain_hour_utc": 0,
+    "alpha_weekday_utc": 0
+  },
+  "storage": {
+    "root_dir": "storage",
+    "data_dir": "storage/lake",
+    "metadata_dir": "storage/metadata",
+    "reports_dir": "storage/reports"
+  },
+  "exchange_credentials": {
+    "binance": {
+      "api_key": "xxxx",
+      "api_secret": "xxxxxxx",
+      "password": "",
+      "enable_rate_limit": true
+    },
+    "okx": {
+      "api_key": "",
+      "api_secret": "",
+      "password": "",
+      "enable_rate_limit": true
+    }
+  }
+}
